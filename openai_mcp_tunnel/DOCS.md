@@ -31,7 +31,8 @@ tunnels:
 ```
 
 - Choose a short public log label of 1–32 lowercase letters, digits or hyphens. Start with a letter or digit.
-- Use a `tunnel_` ID with 32 lowercase hexadecimal characters and a runtime key starting with `sk-`. Enter the server’s bare token without a `Bearer ` prefix. The app reserves `sk-` for OpenAI keys.
+- Copy the complete ID from OpenAI, including any namespace. It starts with `tunnel_` and ends with 32 lowercase ASCII letters or digits. Some IDs include a four-character namespace followed by an underscore between the prefix and the final 32 characters.
+- Use a runtime key starting with `sk-`. Enter the server’s bare token without a `Bearer ` prefix. The app reserves `sk-` for OpenAI keys.
 - Use an HTTPS hostname with a simple path. No embedded credentials, encoded characters, query, fragment or trailing slash. For plain HTTP, only the two standard Home Assistant URLs above and internal app hosts such as `http://local-planner:8789/mcp` or `http://12ab34cd-planner:8789/mcp` are accepted. The latter are examples for a separate server that already supports MCP. HTTP is unencrypted inside the app network.
 - Save and start the app. Enable **Start on boot**. Changes require a restart, which briefly interrupts all entries.
 

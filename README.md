@@ -2,7 +2,7 @@
 
 Connect a private MCP server to ChatGPT or another supported OpenAI client from Home Assistant OS. The app runs [OpenAI’s official runtime](https://github.com/openai/tunnel-client) on the machine you already leave on. It needs outbound HTTPS and access to the selected MCP servers. You can leave your router’s inbound ports closed.
 
-**Community preview · 0.1.0 · ARM64 and AMD64.** Independent project. Tested with synthetic traffic in Docker. Verification with a live Home Assistant OS installation and an OpenAI workspace is still pending.
+**Community preview · 0.1.1 · ARM64 and AMD64.** Independent project. Tested with synthetic traffic in Docker. The app installed and started with no tunnels configured on Home Assistant OS. End-to-end verification with a live OpenAI workspace is pending.
 
 ## Two servers, two connections
 

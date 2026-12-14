@@ -40,6 +40,29 @@ func TestTargetPolicy(t *testing.T) {
 	}
 }
 
+func TestServiceTunnelIDs(t *testing.T) {
+	suffix := strings.Repeat("gz19", 8)
+	legacy, plain, namespaced := fixture("a"), fixture("b"), fixture("c")
+	plain.ID = "tunnel_" + suffix
+	namespaced.ID = "tunnel_x3z9_" + suffix
+	got, err := parseOptions(bytes.NewReader(encode(legacy, plain, namespaced)))
+	if err != nil || len(got) != 3 || got[0] != legacy || got[1] != plain || got[2] != namespaced {
+		t.Fatal("preserve complete legacy, alphanumeric and namespaced IDs")
+	}
+
+	for _, id := range []string{
+		"tunnel_" + suffix[:31], "tunnel_" + suffix + "0", "tunnel_" + strings.ToUpper(suffix),
+		"tunnel_abc_" + suffix, "tunnel_abcde_" + suffix, "tunnel_abC1_" + suffix,
+		"tunnel_abc-_" + suffix, "tunnel_ab12_cd34_" + suffix, namespaced.ID + "\n",
+	} {
+		bad := fixture("a")
+		bad.ID = id
+		if _, err := parseOptions(bytes.NewReader(encode(bad))); err == nil {
+			t.Errorf("accepted invalid tunnel ID %q", id)
+		}
+	}
+}
+
 func TestValidateAllBeforeStarting(t *testing.T) {
 	a, b := fixture("a"), fixture("b")
 	entries, err := parseOptions(bytes.NewReader(encode(a, b, tunnel{Enabled: false})))

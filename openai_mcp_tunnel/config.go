@@ -28,7 +28,7 @@ type tunnel struct {
 
 var (
 	label    = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,31}$`)
-	tunnelID = regexp.MustCompile(`^tunnel_[0-9a-f]{32}$`)
+	tunnelID = regexp.MustCompile(`^tunnel_([a-z0-9]{4}_)?[a-z0-9]{32}$`)
 	secret   = regexp.MustCompile(`^[a-zA-Z0-9._~+/-]{16,}={0,2}$`)
 	appHost  = regexp.MustCompile(`^(local|[0-9a-f]{8})-[a-z0-9][a-z0-9-]{0,53}$`)
 	hostname = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9.-]*$`)

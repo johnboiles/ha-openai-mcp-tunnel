@@ -1,6 +1,6 @@
 ---
 name: Private MCP Tunnels
-version: "0.1.0"
+version: "0.1.1"
 slug: openai_mcp_tunnel
 description: Connect private MCP servers to OpenAI without opening inbound ports.
 url: https://github.com/johnboiles/ha-openai-mcp-tunnel
