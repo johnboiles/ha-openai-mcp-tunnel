@@ -1,0 +1,11 @@
+**/.DS_Store
+**/options.json
+**/options.*.json
+**/.env*
+**/*.key
+**/*.pem
+**/__pycache__/
+*.zip
+*.tar*
+/openai_mcp_tunnel/ha-openai-mcp-tunnel
+/coverage.out

@@ -1,0 +1,30 @@
+---
+configuration:
+  tunnels:
+    name: MCP tunnels
+    description: >-
+      Configure up to eight tunnels. Give each one a separate OpenAI tunnel
+      ID, runtime key and MCP server token. Restart the app to apply changes.
+    fields:
+      name:
+        name: Name
+        description: >-
+          Choose a short, unique name for the logs. Use lowercase letters,
+          digits and hyphens.
+      enabled:
+        name: Enable tunnel
+        description: Turn this off to skip the tunnel without deleting its settings.
+      tunnel_id:
+        name: OpenAI tunnel ID
+        description: Copy the full ID starting with tunnel_ from OpenAI Platform.
+      runtime_api_key:
+        name: OpenAI runtime API key
+        description: Use a key restricted to the Read and Use permissions for tunnels.
+      mcp_server_url:
+        name: MCP server URL
+        description: Enter the full endpoint URL, including the MCP path.
+      mcp_access_token:
+        name: MCP access token
+        description: >-
+          Enter the server token without the Bearer prefix. For Home Assistant,
+          use a dedicated non-admin account.

@@ -1,0 +1,20 @@
+---
+name: Private MCP Tunnels
+version: "0.1.0"
+slug: openai_mcp_tunnel
+description: Connect private MCP servers to OpenAI without opening inbound ports.
+url: https://github.com/johnboiles/ha-openai-mcp-tunnel
+arch:
+  - aarch64
+  - amd64
+# Use Supervisor defaults for automatic boot, application startup and Docker init.
+options:
+  tunnels: []
+schema:
+  tunnels:
+    - name: str
+      enabled: bool
+      tunnel_id: str
+      runtime_api_key: password
+      mcp_server_url: url
+      mcp_access_token: password
